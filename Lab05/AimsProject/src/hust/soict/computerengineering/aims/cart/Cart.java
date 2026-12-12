@@ -1,5 +1,5 @@
 package hust.soict.computerengineering.aims.cart;
-import hust.soict.computerengineering.aims.disc.DigitalVideoDisc;
+import hust.soict.computerengineering.aims.media.DigitalVideoDisc;
 
 public class Cart {
 	public static final int MAX_NUMBERS_ORDERED=20;

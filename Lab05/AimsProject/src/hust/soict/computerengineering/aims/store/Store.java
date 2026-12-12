@@ -1,6 +1,6 @@
 package hust.soict.computerengineering.aims.store;
 
-import hust.soict.computerengineering.aims.disc.DigitalVideoDisc;
+import hust.soict.computerengineering.aims.media.DigitalVideoDisc;
 
 
 public class Store {
