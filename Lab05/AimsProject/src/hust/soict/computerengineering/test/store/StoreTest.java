@@ -1,7 +1,7 @@
 package hust.soict.computerengineering.test.store;
 
+import hust.soict.computerengineering.aims.media.DigitalVideoDisc;
 import hust.soict.computerengineering.aims.store.Store;
-import hust.soict.computerengineering.aims.disc.DigitalVideoDisc;
 
 public class StoreTest {
 

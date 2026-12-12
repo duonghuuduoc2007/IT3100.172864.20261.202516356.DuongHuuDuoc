@@ -1,4 +1,4 @@
-package hust.soict.computerengineering.aims.disc;
+package hust.soict.computerengineering.aims.media;
 
 public class DigitalVideoDisc {
 	private String title;

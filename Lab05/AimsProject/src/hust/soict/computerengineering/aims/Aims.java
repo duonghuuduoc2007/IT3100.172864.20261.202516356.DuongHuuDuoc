@@ -1,6 +1,6 @@
 package hust.soict.computerengineering.aims;
 import hust.soict.computerengineering.aims.cart.Cart;
-import hust.soict.computerengineering.aims.disc.DigitalVideoDisc;
+import hust.soict.computerengineering.aims.media.DigitalVideoDisc;
 
 public class Aims {
 
