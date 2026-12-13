@@ -25,5 +25,9 @@ public class Book extends Media{
 			System.out.println("Author is not in the list!");
 		}
 	}
-
+	
+	@Override
+	public String toString(){
+		return "Book - "+this.getTitle()+" - "+this.getCategory()+" - "+authors+": "+this.getCost()+" $";
+	}
 }
