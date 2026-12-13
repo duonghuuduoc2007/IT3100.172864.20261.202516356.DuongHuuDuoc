@@ -1,84 +1,51 @@
 package hust.soict.computerengineering.aims.media;
 
-public class DigitalVideoDisc {
-	private String title;
-	private String category;
-	private String director;
-	private int length;
-	private float cost;
+public class DigitalVideoDisc extends Disc{
 	private static int nbDigitalVideoDiscs=0;
-	private int id;
-	
-	//Create Accessors and Mutators for DigitalVideoDisc
-	public String getTitle() {
-		return title;
-	}
-	public void setTitle(String title) {
-		this.title = title;
-	}
-
-	public String getCategory() {
-		return category;
-	}
-	public String getDirector() {
-		return director;
-	}
-	public int getLength() {
-		return length;
-	}
-	public float getCost() {
-		return cost;
-	}
-	public int getId() {
-		return id;
-	}
 	
 	//Create Constructor Methods
 	public DigitalVideoDisc(String title) {
 		super();
-		this.title = title;
+		this.setTitle(title);
 		nbDigitalVideoDiscs++;
-		this.id=nbDigitalVideoDiscs;
+		this.setId(nbDigitalVideoDiscs);
 	}
 	public DigitalVideoDisc(String category, String title, float cost) {
 		super();
-		this.category = category;
-		this.title = title;
-		this.cost = cost;
+		this.setCategory(category);
+		this.setTitle(title);
+		this.setCost(cost);
 		nbDigitalVideoDiscs++;
-		this.id=nbDigitalVideoDiscs;
+		this.setId(nbDigitalVideoDiscs);
 	}
 	public DigitalVideoDisc(String director, String category, String title, float cost) {
-		super();
-		this.director = director;
-		this.category = category;
-		this.title = title;
-		this.cost = cost;
+		super(0, director);
+		this.setCategory(category);
+		this.setTitle(title);
+		this.setCost(cost);
 		nbDigitalVideoDiscs++;
-		this.id=nbDigitalVideoDiscs;
+		this.setId(nbDigitalVideoDiscs);
 	}
 	public DigitalVideoDisc(String title, String category, String director, int length, float cost) {
-		super();
-		this.title = title;
-		this.category = category;
-		this.director = director;
-		this.length = length;
-		this.cost = cost;
+		super(length, director);
+		this.setTitle(title);
+		this.setCategory(category);
+		this.setCost(cost);
 		nbDigitalVideoDiscs++;
-		this.id=nbDigitalVideoDiscs;
+		this.setId(nbDigitalVideoDiscs);
 	}
 	
 	@Override
 	public String toString() {
-		String result="DVD -"+title;
-		if (category!=null) result +=" - "+category;
-		if (director!=null) result+=" - "+director;
-		if (length>0) result+=" - "+length;
-		result+=": "+cost+" $";
+		String result="DVD -"+this.getTitle();
+		if (this.getCategory()!=null) result +=" - "+this.getCategory();
+		if (this.getDirector()!=null) result+=" - "+this.getDirector();
+		if (this.getLength()>0) result+=" - "+this.getLength();
+		result+=": "+this.getCost()+" $";
 		return result;
 	}
 	
 	public boolean isMatch(String title) {
-		return this.title.toLowerCase().contains(title.toLowerCase());
+		return this.getTitle().toLowerCase().contains(title.toLowerCase());
 	}
 }
