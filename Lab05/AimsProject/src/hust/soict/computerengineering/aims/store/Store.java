@@ -1,32 +1,26 @@
 package hust.soict.computerengineering.aims.store;
 
-import hust.soict.computerengineering.aims.media.DigitalVideoDisc;
-
+import java.util.ArrayList;
+import hust.soict.computerengineering.aims.media.Media;
 
 public class Store {
-	private DigitalVideoDisc[] itemsInStore=new DigitalVideoDisc[1000];
+	private ArrayList<Media> itemsInStore=new ArrayList<Media>();
 	
-	public void addDVD(DigitalVideoDisc dvd) {
-		for (int i=0;i<itemsInStore.length;i++) {
-			if (itemsInStore[i]==null) {
-				itemsInStore[i]=dvd;
-				System.out.println("The DVD has been added!");
-				return;
-			}
+	public void addMedia(Media media) {
+		if (!itemsInStore.contains(media)) {
+			itemsInStore.add(media);
+			System.out.println("The media has been added to the store!");
+		} else {
+			System.out.println("The media is already in the store!");
 		}
-		System.out.println("The store is full!");
 	}
 	
-	public void removeDVD(DigitalVideoDisc dvd) {
-		for (int i=0;i<itemsInStore.length;i++) {
-			if (itemsInStore[i]==dvd) {
-				itemsInStore[i]=null;
-				System.out.println("The DVD has been removed!");
-				return;
-			}
+	public void removeMedia(Media media) {
+		if (itemsInStore.remove(media)) {
+			System.out.println("The media has been removed from the store!");
+		} else {
+			System.out.println("The media is not in the store!");
 		}
-		System.out.println("The DVD is not found!");
 	}
-	
 	
 }
