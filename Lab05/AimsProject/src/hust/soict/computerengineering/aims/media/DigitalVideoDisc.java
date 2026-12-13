@@ -45,10 +45,6 @@ public class DigitalVideoDisc extends Disc implements Playable{
 		return result;
 	}
 	
-	public boolean isMatch(String title) {
-		return this.getTitle().toLowerCase().contains(title.toLowerCase());
-	}
-	
 	@Override
 	public void play() {
 		System.out.println("Playing DVD: "+this.getTitle());
