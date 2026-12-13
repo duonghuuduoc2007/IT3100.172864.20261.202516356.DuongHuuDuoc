@@ -1,7 +1,8 @@
 package hust.soict.computerengineering.aims.cart;
 
-import hust.soict.computerengineering.aims.media.DigitalVideoDisc;
 import java.util.ArrayList;
+import java.util.Collections;
+
 import hust.soict.computerengineering.aims.media.Media;
 
 public class Cart {
@@ -75,5 +76,32 @@ public class Cart {
 		if (!found) {
 			System.out.println("No DVD found with title: "+title);
 		}
+	}
+	
+	public void sortByTitleCost() {
+		Collections.sort(itemsOrdered, Media.COMPARE_BY_TITLE_COST);
+	}
+	
+	public void sortByCostTitle() {
+		Collections.sort(itemsOrdered, Media.COMPARE_BY_COST_TITLE);
+	}
+	
+	public Media searchByTitleReturnMedia(String title) {
+		for (Media media:itemsOrdered) {
+			if (media.isMatch(title)) return media;
+		}
+		return null;
+	}
+	
+	public int numberOfDVDs() {
+		int count=0;
+		for (Media media:itemsOrdered) {
+			if (media instanceof hust.soict.computerengineering.aims.media.DigitalVideoDisc) count++;
+		}
+		return count;
+	}
+	
+	public void emptyCart() {
+		itemsOrdered.clear();
 	}
 }
