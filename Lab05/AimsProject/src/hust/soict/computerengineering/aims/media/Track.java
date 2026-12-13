@@ -27,4 +27,12 @@ public class Track implements Playable{
 		System.out.println("Playing track: "+this.getTitle());
 		System.out.println("DVD length: "+this.getLength());
 	}
+	
+	@Override
+	public boolean equals(Object obj) {
+		if (this==obj) return true;
+		if (!(obj instanceof Track)) return false;
+		Track other=(Track) obj;
+		return (this.title.equals(other.getTitle()))&&(this.length==other.getLength());
+	}
 }
