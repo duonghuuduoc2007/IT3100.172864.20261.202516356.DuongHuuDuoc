@@ -1,0 +1,34 @@
+4.
+Kiểu trả về của phương thức toString() là String
+Vì phương thức này được ghi đè từ phương thức public String toString() của lớp java.lang.Object
+14.
+-lớp Cart và lớp Store là lớp aggregate của lớp Media,
+lớp CompactDisc là lớp aggregate của lớp Track
+-Các danh sách thành phần đều đã được khởi tạo bằng new ArrayList<>() ngay lúc khai báo thuộc tính,
+đảm bảo danh sách luôn sẵn sàng sử dụng và tránh lỗi khi thêm hoặc xóa phần tử
+15.
+Khi đối tượng truyền vào không phải là một thực thể của Media thì phương thức equals() sẽ trả về false
+và không gây ra  lỗi thực thi nếu kiểm tra bằng toán tử instanceof trước khi thực hiện ép kiểu để truy cập
+các thuộc tính của đối tượng
+16.
+-Mặc dù biến lặp m được khai báo với kiểu tĩnh là lớp cha Media, nhưng khi gọi m.toString(),
+chương trình lại in ra định dạng thông tin chi tiết riêng biệt của từng loại đối tượng cụ thể
+-Đây là tính đa hình tại thời điểm chạy thông qua cơ chế liên kết động. Biến m có kiểu tĩnh là Media,
+nhưng tại thời điểm thực thi, máy ảo Java(JVM) sẽ kiểm tra kiểu thực tế của đối tượng mà m đang trỏ tới
+trên vùng nhớ Heap để gọi đúng phương thức toString() đã được ghi đè ở lớp con tương ứng
+17.
+-Câu 1: Lớp cha Media nên thực thi Comparable<Media>, lúc này các lớp con sẽ tự động kế thừa khả năng so sánh này
+-Câu 2: Vì một lớp chỉ có thể cài đặt duy nhất một phương thức compareTo(), ta chỉ chọn được một quy tắc sắp xếp tự nhiên mặc định.
+Ví dụ nếu chọn quy tắc sắp xếp theo tiêu đề (tăng dần theo bảng chữ cái), nếu trùng tiêu đề thì sắp xếp theo giá giảm dần:
+	+So sánh tiêu đề trước: int titleCompare = this.title.compareToIgnoreCase(other.title);
+	+Nếu titleCompare!=0 return titleCompare;
+	+Nếu titleCompare==0 so sánh giá giảm dần return Float.compare(other.cost, this.cost);
+-Câu 3: Chúng ta không thể có đồng thời hai quy tắc sắp xếp nếu chỉ dùng Comparable.
+Interface Comparable chỉ định nghĩa một thứ tự tự nhiên duy nhất thông qua một hàm compareTo() duy nhất bên trong lớp Media.
+Để hỗ trợ nhiều tiêu chí sắp xếp linh hoạt khác nhau, ta buộc phải dùng interface Comparator
+-Câu 4: Dùng Comparator: Bên trong phương thức compare(Media m1, Media m2) của lớp MediaComparatorByTitleCost, kiểm tra
+if (m1 instanceof DigitalVideoDisc && m2 instanceof DigitalVideoDisc). Nếu đúng, ép kiểu cả hai sang DigitalVideoDisc và chèn thêm
+bước so sánh Integer.compare(dvd2.getLength(), dvd1.getLength()) vào giữa bước so sánh tiêu đề và bước so sánh giá
+	Dùng Comparable: Ghi đè lại phương thức compareTo(Media other) ngay bên trong lớp DigitalVideoDisc. Trong hàm này,
+kiểm tra nếu đối tượng other cũng là một thể hiện của DigitalVideoDisc, ta ép kiểu other sang DigitalVideoDisc rồi lần lượt so sánh,
+title(tăng dần)->length(giảm dần)->cost(giảm dần). nếu other không phải DVD thì gọi lại super.compareTo(other) của lớp Media
