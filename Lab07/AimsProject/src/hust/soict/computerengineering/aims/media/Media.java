@@ -3,13 +3,13 @@ package hust.soict.computerengineering.aims.media;
 import java.util.Comparator;
 
 public abstract class Media {
-	private int  id;
+	private int id;
 	private String title;
 	private String category;
 	private float cost;
 	public static final Comparator<Media> COMPARE_BY_TITLE_COST = new MediaComparatorByTitleCost();
 	public static final Comparator<Media> COMPARE_BY_COST_TITLE = new MediaComparatorByCostTitle();
-	
+
 	public Media() {
 		// TODO Auto-generated constructor stub
 	}
@@ -45,16 +45,29 @@ public abstract class Media {
 	public void setCost(float cost) {
 		this.cost = cost;
 	}
-	
+
 	public boolean isMatch(String title) {
 		return this.getTitle().toLowerCase().contains(title.toLowerCase());
 	}
-	
+
 	@Override
 	public boolean equals(Object obj) {
-		if (this==obj) return true;
-		if (!(obj instanceof Media)) return false;
-		Media other=(Media) obj;
-		return this.title.equals(other.getTitle());
+	    if (this == obj) {
+	        return true;
+	    }
+	    if (obj == null) {
+	        return false;
+	    }
+	    try {
+	        Media other = (Media) obj;
+	        if (this.title == null) {
+	            return other.getTitle() == null && Float.compare(this.cost, other.getCost()) == 0;
+	        }
+	        return this.title.equals(other.getTitle()) && Float.compare(this.cost, other.getCost()) == 0;
+	    } catch (ClassCastException e) {
+	        return false;
+	    } catch (NullPointerException e) {
+	        return false;
+	    }
 	}
 }

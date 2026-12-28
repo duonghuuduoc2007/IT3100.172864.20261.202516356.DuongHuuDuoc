@@ -3,6 +3,7 @@ package hust.soict.computerengineering.aims;
 import java.util.Scanner;
 
 import hust.soict.computerengineering.aims.cart.Cart;
+import hust.soict.computerengineering.aims.exception.PlayerException;
 import hust.soict.computerengineering.aims.media.Book;
 import hust.soict.computerengineering.aims.media.CompactDisc;
 import hust.soict.computerengineering.aims.media.DigitalVideoDisc;
@@ -144,7 +145,11 @@ public class Aims {
 				if (mediaToPlay == null) {
 					System.out.println("No media found with title: " + playTitle);
 				} else if (mediaToPlay instanceof Playable) {
+					try {
 					((Playable) mediaToPlay).play();
+					} catch (PlayerException e) {
+						e.printStackTrace();
+					}
 				} else {
 					System.out.println("This media type cannot be played.");
 				}
@@ -177,7 +182,11 @@ public class Aims {
 				break;
 			case 2:
 				if (media instanceof Playable) {
-					((Playable) media).play();
+					try {
+						((Playable) media).play();
+					} catch (PlayerException e) {
+						e.printStackTrace();
+					}
 				} else {
 					System.out.println("This media type cannot be played.");
 				}
@@ -301,7 +310,11 @@ public class Aims {
 				if (mediaToPlay == null) {
 					System.out.println("No media found in cart with title: " + playTitle);
 				} else if (mediaToPlay instanceof Playable) {
-					((Playable) mediaToPlay).play();
+					try {
+						((Playable) mediaToPlay).play();
+					} catch (PlayerException e) {
+						e.printStackTrace();
+					}
 				} else {
 					System.out.println("This media type cannot be played.");
 				}

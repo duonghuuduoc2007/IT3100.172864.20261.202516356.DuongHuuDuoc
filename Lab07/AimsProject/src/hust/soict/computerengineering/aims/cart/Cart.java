@@ -1,13 +1,22 @@
 package hust.soict.computerengineering.aims.cart;
 
-import java.util.ArrayList;
 import java.util.Collections;
 
 import hust.soict.computerengineering.aims.media.Media;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class Cart {
 	public static final int MAX_NUMBERS_ORDERED=20;
-	private ArrayList<Media> itemsOrdered=new ArrayList<Media>();
+	private ObservableList<Media> itemsOrdered = FXCollections.observableArrayList();
+	
+	public ObservableList<Media> getItemsOrdered() {
+        return itemsOrdered;
+    }
+
+    public void clear() {
+        itemsOrdered.clear();
+    }
 	
 	public void addMedia(Media media) {
 		if (itemsOrdered.size()<MAX_NUMBERS_ORDERED) {
